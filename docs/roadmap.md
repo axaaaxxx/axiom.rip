@@ -21,16 +21,20 @@
 - [ ] Verify custom domain DNS and HTTPS independently.
 
 ## M3 — Publishing
-### Core
-- [ ] Define Astro blog content collection and frontmatter schema.
-- [ ] Add Markdown article authoring workflow and draft handling.
-- [ ] Implement static individual article pages and minimal article layout.
-- [ ] Implement chronological blog archive.
-- [ ] Implement tag/topic pages.
-- [ ] Generate and validate RSS feed at `/rss.xml`.
+### Implementation
+- [x] Define Astro blog content collection and frontmatter schema.
+- [x] Add Markdown article authoring workflow and draft handling.
+- [x] Implement static individual article pages and minimal article layout.
+- [x] Implement chronological blog archive.
+- [x] Implement tag/topic pages.
+- [x] Generate RSS feed at `/rss.xml`.
 - [ ] Validate metadata, canonical URLs and draft exclusion.
 - [ ] Test content, accessibility, responsive layouts and build.
 - [ ] Deploy and verify publishing workflow via GitHub Actions.
+
+### Samples
+- [x] Add sample published posts for demonstration and testing.
+- [x] Add an unpublished draft to test draft exclusion.
 
 ### Optional (after core)
 - [ ] Evaluate and implement lightweight client-side search if justified by content size.
