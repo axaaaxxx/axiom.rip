@@ -14,9 +14,11 @@
 - [x] Favicon and metadata.
 
 ## M2 — Quality and deployment
-- [ ] Validate build and accessibility.
-- [ ] Test mobile and desktop.
-- [ ] Deploy and configure domain/HTTPS.
+- [x] Validate build (successful GitHub Actions build/deployment).
+- [x] Accessibility source review (semantic structure, landmarks, labels, reduced-motion, responsive CSS; full rendered audit remains outstanding).
+- [ ] Test mobile and desktop in real browsers/devices.
+- [x] Deploy via GitHub Pages Actions.
+- [ ] Verify custom domain DNS and HTTPS independently.
 
 ## M3 — Publishing (future)
 - [ ] Markdown workflow.
