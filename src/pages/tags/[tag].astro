@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import BlogLayout from '../../layouts/BlogLayout.astro';
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const tags = [...new Set(posts.flatMap(post => post.data.tags))];
+  return tags.map(tag => ({ params: { tag }, props: { tag, posts: posts.filter(post => post.data.tags.includes(tag)) } }));
+}
+const { tag, posts: taggedPosts } = Astro.props;
+---
+<BlogLayout title={`#${tag}`} description={`Posts tagged ${tag}.`}>
+  <h1>#{tag}</h1>
+  <ul>
+    {taggedPosts.sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf()).map(post => <li><a href={`/blog/${post.slug}/`}>{post.data.title}</a> <time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString('en-GB')}</time></li>)}
+  </ul>
+</BlogLayout>
