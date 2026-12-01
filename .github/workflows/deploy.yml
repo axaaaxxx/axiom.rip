@@ -22,8 +22,14 @@ jobs:
           git remote add origin https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git
           git fetch --depth=1 origin refs/heads/main
           git checkout FETCH_HEAD
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install dependencies
+        run: npm install
       - name: Build Astro site
-        uses: withastro/action@v6
+        run: npm run build
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
