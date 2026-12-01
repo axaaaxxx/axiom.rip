@@ -1,9 +1,10 @@
 import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
 import type { APIRoute } from 'astro';
+import { isPublished } from '../utils/published';
 
 export const GET: APIRoute = async (context) => {
-  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a,b) => b.data.pubDate.valueOf()-a.data.pubDate.valueOf());
+  const posts = (await getCollection('blog', ({ data }) => isPublished(data))).sort((a,b) => b.data.pubDate.valueOf()-a.data.pubDate.valueOf());
   return rss({
     title: 'axiom.rip — Writing',
     description: 'Notes and writing from ax.',
