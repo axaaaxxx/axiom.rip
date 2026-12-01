@@ -11,6 +11,11 @@ const { title, description } = Astro.props;
     <title>{title} — axiom.rip</title>
     <link rel="icon" type="image/svg+xml" href="/axiom.rip/favicon.svg" />
     <link rel="canonical" href={Astro.url.href} />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={`${title} — axiom.rip`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={Astro.url.href} />
+    <meta name="twitter:card" content="summary" />
   </head>
   <body>
     <header><a href="/axiom.rip/" aria-label="axiom.rip homepage">ax</a><span aria-hidden="true">/</span><a href="/axiom.rip/blog/">writing</a></header>
