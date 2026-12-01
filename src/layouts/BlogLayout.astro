@@ -9,13 +9,13 @@ const { title, description } = Astro.props;
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0a0a0a" />
     <title>{title} — axiom.rip</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/axiom.rip/favicon.svg" />
     <link rel="canonical" href={Astro.url.href} />
   </head>
   <body>
-    <header><a href="/" aria-label="axiom.rip homepage">ax</a><span aria-hidden="true">/</span><a href="/blog/">writing</a></header>
+    <header><a href="/axiom.rip/" aria-label="axiom.rip homepage">ax</a><span aria-hidden="true">/</span><a href="/axiom.rip/blog/">writing</a></header>
     <main><slot /></main>
-    <footer><a href="/rss.xml">RSS</a></footer>
+    <footer><a href="/axiom.rip/rss.xml">RSS</a></footer>
   </body>
 </html>
 <style>
