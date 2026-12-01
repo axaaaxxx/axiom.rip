@@ -20,7 +20,20 @@
 - [x] Deploy via GitHub Pages Actions.
 - [ ] Verify custom domain DNS and HTTPS independently.
 
-## M3 — Publishing (future)
-- [ ] Markdown workflow.
-- [ ] Posts, archives and topics as needed.
-- [ ] Consider RSS and search.
+## M3 — Publishing
+### Core
+- [ ] Define Astro blog content collection and frontmatter schema.
+- [ ] Add Markdown article authoring workflow and draft handling.
+- [ ] Implement static individual article pages and minimal article layout.
+- [ ] Implement chronological blog archive.
+- [ ] Implement tag/topic pages.
+- [ ] Generate and validate RSS feed at `/rss.xml`.
+- [ ] Validate metadata, canonical URLs and draft exclusion.
+- [ ] Test content, accessibility, responsive layouts and build.
+- [ ] Deploy and verify publishing workflow via GitHub Actions.
+
+### Optional (after core)
+- [ ] Evaluate and implement lightweight client-side search if justified by content size.
+
+## M4 — Future enhancements (not committed)
+- [ ] Evaluate further features only when needed.
