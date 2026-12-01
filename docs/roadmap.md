@@ -16,7 +16,7 @@
 ## M2 — Quality and deployment
 - [x] Validate build (successful GitHub Actions build/deployment).
 - [x] Accessibility source review (semantic structure, landmarks, labels, reduced-motion, responsive CSS; full rendered audit remains outstanding).
-- [ ] Test mobile and desktop in real browsers/devices.
+- [x] Test mobile and desktop in real browsers/devices (user-confirmed).
 - [x] Deploy via GitHub Pages Actions.
 - [ ] Verify custom domain DNS and HTTPS independently.
 
