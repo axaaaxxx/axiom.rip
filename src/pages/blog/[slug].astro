@@ -14,6 +14,6 @@ const { Content } = await render(post);
     <h1>{post.data.title}</h1>
     <p class="meta"><time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'})}</time>{post.data.updatedDate && <> · Updated <time datetime={post.data.updatedDate.toISOString()}>{post.data.updatedDate.toLocaleDateString('en-GB')}</time></>}</p>
     <Content />
-    {post.data.tags.length > 0 && <p class="tags">{post.data.tags.map(tag => <a href={`/tags/${tag}/`}>#{tag}</a>)}</p>}
+    {post.data.tags.length > 0 && <p class="tags">{post.data.tags.map(tag => <a href={`/axiom.rip/tags/${tag}/`}>#{tag}</a>)}</p>}
   </article>
 </BlogLayout>
