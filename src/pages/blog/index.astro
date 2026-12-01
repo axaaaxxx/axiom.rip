@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import BlogLayout from '../../layouts/BlogLayout.astro';
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a,b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+<BlogLayout title="Writing" description="Notes and writing from ax.">
+  <h1>Writing</h1>
+  <ul class="posts">
+    {posts.map(post => <li>
+      <time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString('en-GB',{year:'numeric',month:'short',day:'numeric'})}</time>
+      <h2><a href={`/blog/${post.slug}/`}>{post.data.title}</a></h2>
+      <p>{post.data.description}</p>
+      {post.data.tags.length > 0 && <p class="tags">{post.data.tags.map(tag => <a href={`/tags/${tag}/`}>#{tag}</a>)}</p>}
+    </li>)}
+  </ul>
+</BlogLayout>
+<style>
+.posts { list-style:none; padding:0; }
+.posts li { padding-block: 1.5rem; border-bottom:1px solid #292929; }
+.posts h2 { font-weight:400; margin-block:.5rem; font-size:1.4rem; }
+.posts p { margin-block:.5rem; color:#aaa; }
+.tags { display:flex; gap:.75rem; flex-wrap:wrap; font-size:.9rem; }
+</style>
