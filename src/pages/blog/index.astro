@@ -1,7 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import BlogLayout from '../../layouts/BlogLayout.astro';
-const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a,b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+import { isPublished } from '../../utils/published';
+const posts = (await getCollection('blog', ({ data }) => isPublished(data))).sort((a,b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 <BlogLayout title="Writing" description="Notes and writing from ax.">
   <h1>Writing</h1>
