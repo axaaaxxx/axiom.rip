@@ -28,7 +28,7 @@
 - [x] Implement chronological blog archive.
 - [x] Implement tag/topic pages.
 - [x] Generate RSS feed at `/rss.xml`.
-- [ ] Validate metadata, canonical URLs and draft exclusion.
+- [ ] Validate metadata, canonical URLs, draft and future-date exclusion.
 - [ ] Test content, accessibility, responsive layouts and build.
 - [ ] Deploy and verify publishing workflow via GitHub Actions.
 
