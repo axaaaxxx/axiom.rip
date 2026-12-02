@@ -23,9 +23,9 @@ function luminance(hex) {
 
 check('HTML5 document and English language', /<!doctype html>/i.test(html) && /<html\b[^>]*\blang="en"/i.test(html));
 check('responsive viewport metadata', /<meta\s+name="viewport"\s+content="width=device-width, initial-scale=1"/i.test(html));
-check('page title', /<title>ax — axiom\\.rip<\\/title>/.test(html));
-check('description metadata', /<meta\\b(?=[^>]*\\bname="description")[^>]*>/.test(html));
-check('canonical URL metadata', /<link\\b(?=[^>]*\\brel="canonical")(?=[^>]*\\bhref="https:\\/\\/axiom\\.rip\\/")[^>]*>/.test(html));
+check('page title', html.includes('<title>ax — axiom.rip</title>'));
+check('description metadata', html.includes('name="description"'));
+check('canonical URL metadata', html.includes('rel="canonical"') && html.includes('href="https://axiom.rip/"'));
 check('one semantic heading with a stable accessible name', (html.match(/<h1\b/g) ?? []).length === 1 && /<h1\b(?=[^>]*\baria-label="axiom")[^>]*>/.test(html));
 check('animated suffix is hidden from assistive technology', /<span\b(?=[^>]*\bclass="suffix")(?=[^>]*\baria-hidden="true")[^>]*>iom<\/span>/.test(html));
 check('base letters remain a separate stable element', /<span\b(?=[^>]*\bclass="base")[^>]*>ax<\/span>/.test(html));
