@@ -34,7 +34,7 @@ check('homepage has no client-side scripts', !/<script\b/i.test(html));
 check('favicon URL matches the active hosting base path', html.includes(`href="${expectedBase}/favicon.svg"`));
 check('SVG favicon is present and uses the site palette', /<svg\b/.test(favicon) && /fill="#0a0a0a"/i.test(favicon) && /fill="#f2f0ed"/i.test(favicon));
 
-check('wordmark uses a fixed grid track to anchor ax', /grid-template-columns:\s*max-content\s+2\.1em/.test(normalizedSource) && /\.base\s*\{\s*grid-column:\s*1;/.test(normalizedSource) && /\.suffix\s*\{[^}]*grid-column:\s*2;/s.test(normalizedSource));
+check('ax remains centred while the suffix expands from its right edge', /\.wordmark\s*\{[^}]*position:\s*relative;[^}]*display:\s*block;[^}]*width:\s*max-content;/s.test(normalizedSource) && /\.base\s*\{\s*display:\s*inline-block;\s*\}/.test(normalizedSource) && /\.suffix\s*\{[^}]*position:\s*absolute;[^}]*left:\s*100%;/s.test(normalizedSource));
 check('wordmark animation loops with native CSS', /@keyframes reveal/.test(normalizedSource) && /animation:\s*reveal\s+4\.8s\s+ease-in-out\s+infinite/.test(normalizedSource));
 check('reduced-motion users receive a static full wordmark', /@media\s*\(prefers-reduced-motion:\s*reduce\)/.test(normalizedSource) && /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{\s*\.suffix\s*\{\s*animation:\s*none;\s*width:\s*2\.1em;\s*opacity:\s*1;\s*transform:\s*none;/s.test(normalizedSource));
 check('fluid type, viewport-height fallback and page padding are present', /font-size:\s*clamp\(/.test(normalizedSource) && /min-height:\s*100vh;\s*min-height:\s*100svh/.test(normalizedSource) && /padding:\s*1rem/.test(normalizedSource));
