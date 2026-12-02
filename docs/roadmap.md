@@ -4,7 +4,7 @@
 - [x] Define purpose and design direction.
 - [x] Static-first plan and repository documentation.
 - [x] Working GitHub Pages deployment.
-- [x] Prepare a root-path build for Cloudflare Pages without changing the GitHub Pages project path.
+- [x] Prepare and CI-test a root-path build for Cloudflare Pages without changing the GitHub Pages project path.
 - [ ] Owner-authorized Cloudflare Git integration and production deployment.
 - [ ] Configure and independently verify custom-domain DNS and HTTPS.
 
@@ -17,7 +17,8 @@
 - [x] No homepage navigation or additional UI.
 
 ## M2 — Quality and deployment
-- [x] Build and GitHub Pages deployment verified by Actions (run [#43](https://github.com/axaaaxxx/axiom.rip/actions/runs/46865784671), 2 December 2026).
+- [x] GitHub Pages deployment verified by Actions (run [#48](https://github.com/axaaaxxx/axiom.rip/actions/runs/46867105749), 2 December 2026).
+- [x] CI verifies both the GitHub Pages project-path build and Cloudflare root-path build.
 - [x] Astro 7 content-layer migration preserves the existing static routes and sample entries.
 - [x] Dependency audit: zero known vulnerabilities after upgrading Astro and its RSS integration.
 - [x] Source-level accessibility review: semantic heading, hidden animated suffix, reduced-motion alternative and high-contrast palette.

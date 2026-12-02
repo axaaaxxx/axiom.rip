@@ -7,7 +7,8 @@ The site is statically generated and has no accounts, database, server processin
 - Use HTTPS and configure hosting/DNS deliberately.
 - Avoid tracking and third-party scripts by default.
 - Reassess before adding forms or server-side features.
+- The GitHub repository is currently public; treat all committed files as publicly visible. Repository visibility was not changed during this work.
 
 ## Dependency review
 
-The 2 December 2026 CI audit initially found five advisories in the Astro 5 dependency tree (one critical, three high and one low). Astro and its RSS integration were upgraded to patched releases; the subsequent CI audit reported zero known vulnerabilities. CI now records an audit summary on each build. This is a point-in-time check, not a guarantee, and dependencies should be reviewed again when changed.
+The 2 December 2026 CI audit initially found five advisories in the Astro 5 dependency tree (one critical, three high and one low). Astro and its RSS integration were upgraded to patched releases; subsequent CI audits reported zero known vulnerabilities. CI records an audit summary on each build. This is a point-in-time check, not a guarantee, and dependencies should be reviewed again when changed.

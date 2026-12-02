@@ -12,19 +12,19 @@ Optional Markdown publishing files remain in the repository from earlier work. T
 
 ## Stack
 
-Astro static output, native CSS, Node.js 24 and Git-based static hosting.
+Astro 7 static output, native CSS, Node.js 24 and Git-based static hosting.
 
 ## Deployment
 
-GitHub Pages is the currently verified deployment. Its workflow sets `GITHUB_PAGES=true`, so Astro builds with the repository subpath `/axiom.rip`. The latest verified deployment is [run #43](https://github.com/axaaaxxx/axiom.rip/actions/runs/46865784671), which built and deployed commit `9d7df77` on 2 December 2026:
+GitHub Pages is the currently verified deployment. Its workflow sets `GITHUB_PAGES=true`, so Astro builds with the repository subpath `/axiom.rip`. The latest verified deployment is [run #48](https://github.com/axaaaxxx/axiom.rip/actions/runs/46867105749), which built and deployed commit `0d780e9` on 2 December 2026:
 
 https://axaaaxxx.github.io/axiom.rip/
 
-The custom domain `axiom.rip` is not yet verified as connected: the deployment reports the GitHub Pages project URL and the repository has no `CNAME` file.
+CI also builds and checks the Cloudflare Pages root-path variant, but Cloudflare is not connected yet. The custom domain `axiom.rip` is not verified as connected: the GitHub Pages deployment reports the project URL and the repository has no `CNAME` file.
 
 ### Cloudflare Pages (prepared, not connected)
 
-The Astro configuration defaults to the domain root when `GITHUB_PAGES` is unset, so the same static build is ready for Cloudflare Pages. After the owner authorizes Cloudflare's GitHub integration, use:
+The Astro configuration defaults to the domain root when `GITHUB_PAGES` is unset, so the root-path build is exercised on every CI run. After the owner authorizes Cloudflare's GitHub integration, use:
 
 - Repository: `axaaaxxx/axiom.rip`
 - Production branch: `main`
