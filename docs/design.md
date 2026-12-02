@@ -15,3 +15,10 @@ Respect `prefers-reduced-motion`; static alternative, stable accessible label, l
 
 ## Visual constraints
 Monochrome, typography-led, minimal dependencies.
+## Typography
+- Google Sans Flex Variable for the wordmark, headings, navigation, body copy and metadata.
+- Google Sans Code Variable for inline code and fenced code examples.
+- Bundle both variable fonts locally through Fontsource; do not load them from a third-party font CDN at runtime.
+- Retain Astro's Shiki syntax highlighting and existing dark palette. Code blocks use restrained borders, padding and horizontal scrolling; inline code uses a subtle monochrome surface.
+- Disable synthetic font styles and retain system sans-serif and monospace fallbacks.
+- Font files are distributed under the SIL Open Font License 1.1; see `public/fonts/OFL.txt`.
