@@ -29,7 +29,8 @@ check('canonical URL metadata', html.includes('rel="canonical"') && html.include
 check('one semantic heading with a stable accessible name', (html.match(/<h1\b/g) ?? []).length === 1 && /<h1\b(?=[^>]*\baria-label="axiom")[^>]*>/.test(html));
 check('animated suffix is hidden from assistive technology', /<span\b(?=[^>]*\bclass="suffix")(?=[^>]*\baria-hidden="true")[^>]*>iom<\/span>/.test(html));
 check('base letters remain a separate stable element', /<span\b(?=[^>]*\bclass="base")[^>]*>ax<\/span>/.test(html));
-check('homepage has no navigation or client-side scripts', !/<nav\b/i.test(html) && !/<script\b/i.test(html));
+check('homepage writing navigation links to the blog using the active base path', /<nav\b[^>]*aria-label="Primary navigation"[^>]*>[\s\S]*?<a\b[^>]*href="\/axiom\.rip\/blog\/"[^>]*>writing<\/a>[\s\S]*?<\/nav>/i.test(html) && /href="\/blog\/"/.test(html) === (expectedBase === ''));
+check('homepage has no client-side scripts', !/<script\b/i.test(html));
 check('favicon URL matches the active hosting base path', html.includes(`href="${expectedBase}/favicon.svg"`));
 check('SVG favicon is present and uses the site palette', /<svg\b/.test(favicon) && /fill="#0a0a0a"/i.test(favicon) && /fill="#f2f0ed"/i.test(favicon));
 
