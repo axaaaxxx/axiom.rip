@@ -16,7 +16,7 @@ Astro 7 static output, native CSS, Node.js 24 and Git-based static hosting.
 
 ## Deployment
 
-GitHub Pages is the currently verified deployment. Its workflow sets `GITHUB_PAGES=true`, so Astro builds with the repository subpath `/axiom.rip`. The latest verified deployment is [run #50](https://github.com/axaaaxxx/axiom.rip/actions/runs/46867696006), which built and deployed commit `b96bd4f` on 2 December 2026:
+GitHub Pages is the currently verified deployment. Its workflow sets `GITHUB_PAGES=true`, so Astro builds with the repository subpath `/axiom.rip`. The latest verified deployment is [run #53](https://github.com/axaaaxxx/axiom.rip/actions/runs/46869569402), which built and deployed commit `d5b3f22` on 2 December 2026:
 
 https://axaaaxxx.github.io/axiom.rip/
 
