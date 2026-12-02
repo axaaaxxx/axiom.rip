@@ -56,6 +56,8 @@ jobs:
         run: |
           grep -Fq 'href="/axiom.rip/favicon.svg"' dist/index.html
           grep -Fq 'href="/axiom.rip/blog/building-axiom/"' dist/blog/index.html
+          grep -Fq 'https://axiom.rip/blog/' dist/blog/index.html
+          ! grep -Fq 'https://axiom.rip/axiom.rip/' dist/blog/index.html
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
