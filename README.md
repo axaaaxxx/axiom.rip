@@ -28,7 +28,7 @@ The Astro configuration defaults to the domain root when `GITHUB_PAGES` is unset
 
 1. In Cloudflare, open **Workers & Pages → Create application → Pages → Import an existing Git repository**.
 2. Authorize Cloudflare's GitHub integration and select `axaaaxxx/axiom.rip`.
-3. Set production branch `main`, build command `npm run build`, output directory `dist`, root directory to the repository root, and Node.js `24`.
+3. Set production branch `main`, build command `npm run build`, output directory `dist`, root directory to the repository root, and Node.js `24` (pinned in `.nvmrc`).
 4. Deploy once and confirm the generated `*.pages.dev` site before changing the production domain.
 
 For the apex domain `axiom.rip`, the domain must be an active zone in the same Cloudflare account as the Pages project. Cloudflare requires the domain's nameservers to point to Cloudflare; that change must be approved and made at the domain registrar by the owner. Once the zone is active, use **Pages project → Custom domains → Set up a domain** and add `axiom.rip`. Complete the dashboard's domain-association flow rather than adding an unassociated CNAME by hand.

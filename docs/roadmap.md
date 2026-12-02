@@ -21,6 +21,7 @@
 - [x] CI verifies both the GitHub Pages project-path build and Cloudflare root-path build.
 - [x] Astro 7 content-layer migration preserves the existing static routes and sample entries.
 - [x] Dependency audit: zero known vulnerabilities on the latest verified build.
+- [x] Node.js 24 pinned in `.nvmrc` and shared by GitHub Actions and Cloudflare Pages.
 - [x] Automated homepage regression checks for semantic markup, accessible naming, reduced motion, responsive CSS safeguards, favicon paths and WCAG AAA text contrast.
 - [x] Responsive source review: fluid type sizing, viewport-height fallback and page padding. Real-device checks remain based on prior user-confirmed testing.
 - [ ] Complete a rendered browser and assistive-technology accessibility audit.
