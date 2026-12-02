@@ -15,6 +15,7 @@ Respect `prefers-reduced-motion`; static alternative, stable accessible label, l
 
 ## Visual constraints
 Monochrome, typography-led, minimal dependencies.
+
 ## Typography
 - Google Sans Flex Variable for the wordmark, headings, navigation, body copy and metadata.
 - Google Sans Code Variable for inline code and fenced code examples.
