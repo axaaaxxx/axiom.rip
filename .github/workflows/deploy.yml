@@ -52,10 +52,21 @@ jobs:
           NODE
       - name: Build Astro site
         run: npm run build
+      - name: Verify GitHub Pages project paths
+        run: |
+          grep -Fq 'href="/axiom.rip/favicon.svg"' dist/index.html
+          grep -Fq 'href="/axiom.rip/blog/building-axiom/"' dist/blog/index.html
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      - name: Verify Cloudflare Pages root build
+        env:
+          GITHUB_PAGES: 'false'
+        run: |
+          npm run build
+          grep -Fq 'href="/favicon.svg"' dist/index.html
+          grep -Fq 'href="/blog/building-axiom/"' dist/blog/index.html
   deploy:
     environment:
       name: github-pages
