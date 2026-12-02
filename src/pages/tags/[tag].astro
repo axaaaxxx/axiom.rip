@@ -12,6 +12,6 @@ const { tag, posts: taggedPosts } = Astro.props;
 <BlogLayout title={`#${tag}`} description={`Posts tagged ${tag}.`}>
   <h1>#{tag}</h1>
   <ul>
-    {taggedPosts.sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf()).map(post => <li><a href={`/axiom.rip/blog/${post.slug}/`}>{post.data.title}</a> <time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString('en-GB')}</time></li>)}
+    {taggedPosts.sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf()).map(post => <li><a href={`/axiom.rip/blog/${post.id}/`}>{post.data.title}</a> <time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString('en-GB')}</time></li>)}
   </ul>
 </BlogLayout>
