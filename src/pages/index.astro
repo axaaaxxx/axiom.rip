@@ -51,8 +51,8 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
     padding: 1rem;
   }
   .wordmark {
-    display: grid;
-    grid-template-columns: max-content 2.1em;
+    position: relative;
+    display: block;
     width: max-content;
     margin: 0;
     font-size: clamp(3.5rem, 16vw, 9rem);
@@ -80,10 +80,11 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
   @media (prefers-reduced-motion: reduce) {
     .site-nav a { transition: none; }
   }
-  .base { grid-column: 1; }
+  .base { display: inline-block; }
   .suffix {
-    grid-column: 2;
-    justify-self: start;
+    position: absolute;
+    top: 0;
+    left: 100%;
     display: block;
     width: 0;
     min-width: 0;
