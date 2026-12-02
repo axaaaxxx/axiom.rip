@@ -19,24 +19,73 @@ const description = 'A minimal digital identity for ax.';
     <link rel="icon" type="image/svg+xml" href="/axiom.rip/favicon.svg" />
   </head>
   <body>
-    <main aria-label="ax, axiom">
-      <h1 aria-label="axiom" class="wordmark"><span class="base">ax</span><span class="suffix" aria-hidden="true">iom</span></h1>
-      <nav aria-label="Main navigation"><a href="/axiom.rip/blog/">Writing</a></nav>
+    <main>
+      <h1 aria-label="axiom" class="wordmark">
+        <span class="base">ax</span>
+        <span class="suffix" aria-hidden="true">iom</span>
+      </h1>
     </main>
   </body>
 </html>
 <style>
   :global(*) { box-sizing: border-box; }
   :global(html) { background: #0a0a0a; color-scheme: dark; }
-  :global(body) { margin: 0; min-height: 100svh; background: #0a0a0a; color: #f2f0ed; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-  main { min-height: 100svh; display: grid; place-items: center; align-content: center; gap: 2rem; padding: 1rem; }
-  .wordmark { font-size: clamp(3.5rem, 16vw, 9rem); font-weight: 400; letter-spacing: -0.075em; line-height: 1; margin: 0; }
-  .base { display: inline-block; }
-  .suffix { display: inline-block; opacity: 0; transform: translateX(-.12em); max-width: 0; overflow: hidden; vertical-align: bottom; animation: reveal 4.8s ease-in-out infinite; }
-  nav { font-size: .875rem; letter-spacing: .02em; }
-  nav a { color: inherit; opacity: .6; text-decoration: none; transition: opacity .2s ease; }
-  nav a:hover, nav a:focus-visible { opacity: 1; }
-  nav a:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
-  @keyframes reveal { 0%, 18%, 82%, 100% { opacity: 0; max-width: 0; transform: translateX(-.12em); } 30%, 70% { opacity: 1; max-width: 2.1em; transform: translateX(0); } }
-  @media (prefers-reduced-motion: reduce) { .suffix { animation: none; opacity: 1; transform: none; max-width: 2.1em; } nav a { transition: none; } }
+  :global(body) {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    background: #0a0a0a;
+    color: #f2f0ed;
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  main {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+  }
+  .wordmark {
+    display: grid;
+    grid-template-columns: max-content 2.1em;
+    width: max-content;
+    margin: 0;
+    font-size: clamp(3.5rem, 16vw, 9rem);
+    font-weight: 400;
+    letter-spacing: -0.075em;
+    line-height: 1;
+  }
+  .base { grid-column: 1; }
+  .suffix {
+    grid-column: 2;
+    justify-self: start;
+    display: block;
+    width: 0;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(-.12em);
+    animation: reveal 4.8s ease-in-out infinite;
+  }
+  @keyframes reveal {
+    0%, 24%, 76%, 100% {
+      width: 0;
+      opacity: 0;
+      transform: translateX(-.12em);
+    }
+    30%, 70% {
+      width: 2.1em;
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .suffix {
+      animation: none;
+      width: 2.1em;
+      opacity: 1;
+      transform: none;
+    }
+  }
 </style>

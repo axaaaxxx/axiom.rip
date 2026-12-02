@@ -2,42 +2,34 @@
 
 ## M0 — Foundation
 - [x] Define purpose and design direction.
-- [x] Static-first plan.
-- [x] Repository foundation documentation.
-- [ ] Confirm hosting and DNS.
+- [x] Static-first plan and repository documentation.
+- [x] Choose a working static host: GitHub Pages.
+- [ ] Confirm final hosting choice (Cloudflare Pages preferred if account access is approved).
+- [ ] Configure and independently verify custom-domain DNS and HTTPS.
 
 ## M1 — Homepage
-- [x] Astro page and project setup.
-- [x] Responsive wordmark.
-- [x] CSS ax ↔ axiom animation.
-- [x] Reduced-motion support.
-- [x] Favicon and metadata.
+- [x] Astro static page and project setup.
+- [x] Responsive, centred wordmark.
+- [x] Native CSS `ax ↔ axiom` loop with `ax` held in a fixed grid track.
+- [x] Static `prefers-reduced-motion` presentation.
+- [x] Accessible stable heading label, favicon and metadata.
+- [x] No homepage navigation or additional UI.
 
 ## M2 — Quality and deployment
-- [x] Validate build (successful GitHub Actions build/deployment).
-- [x] Accessibility source review (semantic structure, landmarks, labels, reduced-motion, responsive CSS; full rendered audit remains outstanding).
-- [x] Test mobile and desktop in real browsers/devices (user-confirmed).
-- [x] Deploy via GitHub Pages Actions.
-- [ ] Verify custom domain DNS and HTTPS independently.
+- [x] Build validated by GitHub Actions (run [#40](https://github.com/axaaaxxx/axiom.rip/actions/runs/46625684825), 1 December 2026).
+- [x] GitHub Pages artifact uploaded and deployment reported successful.
+- [x] Source-level accessibility review: semantic heading, hidden animated suffix, reduced-motion alternative and high-contrast palette.
+- [x] Responsive source review: fluid type sizing, viewport-height fallback and page padding. Real-device checks remain based on the prior user-confirmed testing.
+- [ ] Complete a rendered browser accessibility audit.
+- [ ] Review and resolve dependency audit findings before treating the dependency baseline as clean.
+- [ ] Verify `axiom.rip` DNS, custom-domain binding and HTTPS independently.
+- [ ] If approved, connect Cloudflare Pages to GitHub and verify its production deployment.
 
-## M3 — Publishing
-### Implementation
-- [x] Define Astro blog content collection and frontmatter schema.
-- [x] Add Markdown article authoring workflow and draft handling.
-- [x] Implement static individual article pages and minimal article layout.
-- [x] Implement chronological blog archive.
-- [x] Implement tag/topic pages.
-- [x] Generate RSS feed at `/rss.xml`.
-- [ ] Validate metadata, canonical URLs, draft and future-date exclusion.
-- [ ] Test content, accessibility, responsive layouts and build.
-- [ ] Deploy and verify publishing workflow via GitHub Actions.
+## Explicitly out of scope for this phase
 
-### Samples
-- [x] Add sample published posts for demonstration and testing.
-- [x] Add an unpublished draft to test draft exclusion.
+Optional blog, tag, RSS and Markdown publishing files already exist in the repository from earlier work. They are retained unchanged for continuity, are not linked from the homepage, and will not be extended as part of this identity-page and deployment task.
 
-### Optional (after core)
-- [ ] Evaluate and implement lightweight client-side search if justified by content size.
+No CMS, backend, database, analytics, search or extra homepage UI is planned.
 
-## M4 — Future enhancements (not committed)
-- [ ] Evaluate further features only when needed.
+## M3 — Future work
+- [ ] Revisit deferred capabilities only after an explicit scope decision.
