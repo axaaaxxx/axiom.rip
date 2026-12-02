@@ -1,2 +1,8 @@
 import { defineConfig } from 'astro/config';
-export default defineConfig({ site: 'https://axiom.rip', base: '/axiom.rip' });
+
+const isGitHubPages = process.env.GITHUB_PAGES === 'true';
+
+export default defineConfig({
+  site: 'https://axiom.rip',
+  base: isGitHubPages ? '/axiom.rip' : '/',
+});

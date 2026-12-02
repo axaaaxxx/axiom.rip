@@ -8,21 +8,32 @@ A minimal digital identity for **ax** — axiom. The homepage is a single, centr
 - Native CSS animation with a static `prefers-reduced-motion` presentation.
 - No homepage navigation, CMS, backend, database, analytics or third-party scripts.
 
-The repository currently retains optional Markdown publishing files from earlier work. They are not linked from the homepage and are outside this implementation phase; no additional publishing features are planned here.
+Optional Markdown publishing files remain in the repository from earlier work. They are not linked from the homepage and are outside this phase; only compatibility maintenance needed to keep the existing static build intact is in scope.
 
 ## Stack
 
-Astro static output, native CSS, Node.js 24 and GitHub Pages via GitHub Actions.
+Astro static output, native CSS, Node.js 24 and Git-based static hosting.
 
 ## Deployment
 
-The latest verified GitHub Pages deployment is [run #40](https://github.com/axaaaxxx/axiom.rip/actions/runs/46625684825), which successfully built and deployed commit `32b3481` on 1 December 2026. Its published project URL is:
+GitHub Pages is the currently verified deployment. Its workflow sets `GITHUB_PAGES=true`, so Astro builds with the repository subpath `/axiom.rip`. The latest verified deployment is [run #43](https://github.com/axaaaxxx/axiom.rip/actions/runs/46865784671), which built and deployed commit `9d7df77` on 2 December 2026:
 
 https://axaaaxxx.github.io/axiom.rip/
 
-The custom domain `axiom.rip` is not yet verified as connected: the deployment reports the GitHub Pages project URL and the repository has no `CNAME` file. The current Astro base path is therefore retained for the GitHub Pages project site.
+The custom domain `axiom.rip` is not yet verified as connected: the deployment reports the GitHub Pages project URL and the repository has no `CNAME` file.
 
-Cloudflare Pages remains the preferred alternative if the owner can authorize the Cloudflare account, GitHub repository integration and domain zone. Those account and DNS permissions are not available in this project session, so no Cloudflare project or DNS records have been created. Until that authorization is available, GitHub Pages remains the working deployment.
+### Cloudflare Pages (prepared, not connected)
+
+The Astro configuration defaults to the domain root when `GITHUB_PAGES` is unset, so the same static build is ready for Cloudflare Pages. After the owner authorizes Cloudflare's GitHub integration, use:
+
+- Repository: `axaaaxxx/axiom.rip`
+- Production branch: `main`
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Root directory: repository root
+- Node.js version: `24`
+
+Cloudflare account authorization and domain-zone access are still required to create the Pages project and attach `axiom.rip`. No Cloudflare project, API token or DNS records have been created from this session. Until then, GitHub Pages remains the working host.
 
 See [architecture](docs/architecture.md), [design](docs/design.md), [roadmap](docs/roadmap.md) and [security](docs/security.md).
 

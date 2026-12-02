@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BlogLayout from '../../layouts/BlogLayout.astro';
 import { isPublished } from '../../utils/published';
+const base = import.meta.env.BASE_URL;
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => isPublished(data));
   return posts.map(post => ({ params: { slug: post.id }, props: { post } }));
@@ -14,6 +15,6 @@ const { Content } = await render(post);
     <h1>{post.data.title}</h1>
     <p class="meta"><time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric'})}</time>{post.data.updatedDate && <> · Updated <time datetime={post.data.updatedDate.toISOString()}>{post.data.updatedDate.toLocaleDateString('en-GB')}</time></>}</p>
     <Content />
-    {post.data.tags.length > 0 && <p class="tags">{post.data.tags.map((tag, index) => <span><a href={`/axiom.rip/tags/${tag}/`}>#{tag}</a>{index < post.data.tags.length - 1 ? " " : ""}</span>)}</p>}
+    {post.data.tags.length > 0 && <p class="tags">{post.data.tags.map((tag, index) => <span><a href={`${base}tags/${tag}/`}>#{tag}</a>{index < post.data.tags.length - 1 ? " " : ""}</span>)}</p>}
   </article>
 </BlogLayout>
