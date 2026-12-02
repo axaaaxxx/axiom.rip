@@ -1,0 +1,121 @@
+@import '@fontsource-variable/google-sans-flex';
+@import '@fontsource-variable/google-sans-code';
+
+:root {
+  font-family: 'Google Sans Flex Variable', ui-sans-serif, system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:where(body) {
+  font-family: 'Google Sans Flex Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+:where(h1, h2, h3, h4, h5, h6, nav, header, footer) {
+  font-family: 'Google Sans Flex Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+:where(code, pre, kbd, samp) {
+  font-family: 'Google Sans Code Variable', ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+:where(article p, article li) {
+  text-wrap: pretty;
+}
+
+:where(article h2, article h3, article h4) {
+  margin-block: 2.25em .7em;
+  font-weight: 500;
+  letter-spacing: -.025em;
+}
+
+:where(article p, article ul, article ol) {
+  margin-block: 1.15em;
+}
+
+:where(article ul, article ol) {
+  padding-inline-start: 1.4em;
+}
+
+:where(article li + li) {
+  margin-top: .4em;
+}
+
+:where(article blockquote) {
+  margin: 2rem 0;
+  padding: .15rem 0 .15rem 1.1rem;
+  border-left: 1px solid #666;
+  color: #bdbdbd;
+}
+
+:where(article blockquote > :first-child) { margin-top: 0; }
+:where(article blockquote > :last-child) { margin-bottom: 0; }
+
+:where(article :not(pre) > code) {
+  padding: .12em .35em;
+  border: 1px solid #303030;
+  border-radius: 3px;
+  background: #151515;
+  font-size: .88em;
+  overflow-wrap: anywhere;
+}
+
+:where(article pre) {
+  overflow-x: auto;
+  margin-block: 1.75rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid #292929;
+  border-radius: 4px;
+  background: #151515 !important;
+  line-height: 1.65;
+  tab-size: 2;
+  -webkit-overflow-scrolling: touch;
+}
+
+:where(article pre code) {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: .82rem;
+  overflow-wrap: normal;
+}
+
+:where(article table) {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: 1.75rem;
+  font-size: .95rem;
+}
+
+:where(article th, article td) {
+  padding: .7rem .8rem;
+  border-bottom: 1px solid #303030;
+  text-align: left;
+  vertical-align: top;
+}
+
+:where(article th) { font-weight: 500; }
+
+:where(article hr) {
+  margin-block: 2.5rem;
+  border: 0;
+  border-top: 1px solid #292929;
+}
+
+:where(article img) {
+  max-width: 100%;
+  height: auto;
+}
+
+:where(article a) {
+  text-decoration-thickness: .07em;
+  text-underline-offset: .22em;
+}
+
+@media (max-width: 36rem) {
+  :where(article pre) { padding: .9rem; }
+  :where(article table) { display: block; overflow-x: auto; }
+}
