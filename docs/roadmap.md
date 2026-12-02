@@ -17,7 +17,7 @@
 - [x] No homepage navigation or additional UI.
 
 ## M2 — Quality and deployment
-- [x] GitHub Pages deployment verified by Actions (run [#48](https://github.com/axaaaxxx/axiom.rip/actions/runs/46867105749), 2 December 2026).
+- [x] GitHub Pages deployment verified by Actions (run [#49](https://github.com/axaaaxxx/axiom.rip/actions/runs/46867445846), 2 December 2026).
 - [x] CI verifies both the GitHub Pages project-path build and Cloudflare root-path build.
 - [x] Astro 7 content-layer migration preserves the existing static routes and sample entries.
 - [x] Dependency audit: zero known vulnerabilities after upgrading Astro and its RSS integration.
