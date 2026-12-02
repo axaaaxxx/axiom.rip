@@ -19,11 +19,15 @@ jobs:
       - name: Initialize SHA-256 repository and fetch
         env:
           GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          TARGET_SHA: ${{ github.sha }}
         run: |
+          set -euo pipefail
           git init --object-format=sha256
-          git remote add origin https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git
-          git fetch --depth=1 origin refs/heads/main
-          git checkout FETCH_HEAD
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${REPOSITORY}.git"
+          git fetch --depth=1 origin "${TARGET_SHA}"
+          git checkout --detach FETCH_HEAD
+          git remote set-url origin "https://github.com/${REPOSITORY}.git"
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -52,6 +56,8 @@ jobs:
           NODE
       - name: Build Astro site
         run: npm run build
+      - name: Check homepage accessibility and responsive basics
+        run: npm run check:site
       - name: Verify GitHub Pages project paths
         run: |
           grep -Fq 'href="/axiom.rip/favicon.svg"' dist/index.html
@@ -67,6 +73,7 @@ jobs:
           GITHUB_PAGES: 'false'
         run: |
           npm run build
+          npm run check:site
           grep -Fq 'href="/favicon.svg"' dist/index.html
           grep -Fq 'href="/blog/building-axiom/"' dist/blog/index.html
   deploy:

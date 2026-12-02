@@ -16,34 +16,39 @@ Astro 7 static output, native CSS, Node.js 24 and Git-based static hosting.
 
 ## Deployment
 
-GitHub Pages is the currently verified deployment. Its workflow sets `GITHUB_PAGES=true`, so Astro builds with the repository subpath `/axiom.rip`. The latest verified deployment is [run #49](https://github.com/axaaaxxx/axiom.rip/actions/runs/46867445846), which built and deployed commit `7d607f8` on 2 December 2026:
+GitHub Pages is the currently verified deployment. Its workflow sets `GITHUB_PAGES=true`, so Astro builds with the repository subpath `/axiom.rip`. The latest verified deployment is [run #50](https://github.com/axaaaxxx/axiom.rip/actions/runs/46867696006), which built and deployed commit `b96bd4f` on 2 December 2026:
 
 https://axaaaxxx.github.io/axiom.rip/
 
-CI also builds and checks the Cloudflare Pages root-path variant, but Cloudflare is not connected yet. The custom domain `axiom.rip` is not verified as connected: the GitHub Pages deployment reports the project URL and the repository has no `CNAME` file.
+CI also builds and checks the Cloudflare Pages root-path variant, but Cloudflare is not connected yet. The custom domain `axiom.rip` is not verified as connected: the Pages deployment reports the project URL and the repository has no `CNAME` file.
 
 ### Cloudflare Pages (prepared, not connected)
 
-The Astro configuration defaults to the domain root when `GITHUB_PAGES` is unset, so the root-path build is exercised on every CI run. After the owner authorizes Cloudflare's GitHub integration, use:
+The Astro configuration defaults to the domain root when `GITHUB_PAGES` is unset, so the root-path build is exercised on every CI run. To connect Cloudflare Pages:
 
-- Repository: `axaaaxxx/axiom.rip`
-- Production branch: `main`
-- Build command: `npm run build`
-- Build output directory: `dist`
-- Root directory: repository root
-- Node.js version: `24`
+1. In Cloudflare, open **Workers & Pages → Create application → Pages → Import an existing Git repository**.
+2. Authorize Cloudflare's GitHub integration and select `axaaaxxx/axiom.rip`.
+3. Set production branch `main`, build command `npm run build`, output directory `dist`, root directory to the repository root, and Node.js `24`.
+4. Deploy once and confirm the generated `*.pages.dev` site before changing the production domain.
 
-Cloudflare account authorization and domain-zone access are still required to create the Pages project and attach `axiom.rip`. No Cloudflare project, API token or DNS records have been created from this session. Until then, GitHub Pages remains the working host.
+For the apex domain `axiom.rip`, the domain must be an active zone in the same Cloudflare account as the Pages project. Cloudflare requires the domain's nameservers to point to Cloudflare; that change must be approved and made at the domain registrar by the owner. Once the zone is active, use **Pages project → Custom domains → Set up a domain** and add `axiom.rip`. Complete the dashboard's domain-association flow rather than adding an unassociated CNAME by hand.
+
+Cloudflare account authorization, GitHub app approval and domain-zone/registrar access are still required. No Cloudflare project, API token, DNS records or nameserver changes have been created from this session. Until the owner connects and verifies Cloudflare, GitHub Pages remains the working host.
+
+See the official [Cloudflare Pages Git integration guide](https://developers.cloudflare.com/pages/get-started/git-integration/) and [custom domains guide](https://developers.cloudflare.com/pages/configuration/custom-domains/).
 
 See [architecture](docs/architecture.md), [design](docs/design.md), [roadmap](docs/roadmap.md) and [security](docs/security.md).
 
-## Local development
+## Local development and checks
 
 ```sh
 npm install
 npm run dev
 npm run build
+npm run check:site
 ```
+
+The site check validates the generated homepage's metadata and semantic structure, the accessible wordmark label, reduced-motion fallback, responsive CSS safeguards, favicon path and text contrast. It is a lightweight regression check, not a substitute for a rendered browser and assistive-technology audit.
 
 ## License
 

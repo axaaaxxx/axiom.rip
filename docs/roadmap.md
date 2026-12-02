@@ -17,13 +17,13 @@
 - [x] No homepage navigation or additional UI.
 
 ## M2 — Quality and deployment
-- [x] GitHub Pages deployment verified by Actions (run [#49](https://github.com/axaaaxxx/axiom.rip/actions/runs/46867445846), 2 December 2026).
+- [x] GitHub Pages deployment verified by Actions (run [#50](https://github.com/axaaaxxx/axiom.rip/actions/runs/46867696006), 2 December 2026).
 - [x] CI verifies both the GitHub Pages project-path build and Cloudflare root-path build.
 - [x] Astro 7 content-layer migration preserves the existing static routes and sample entries.
-- [x] Dependency audit: zero known vulnerabilities after upgrading Astro and its RSS integration.
-- [x] Source-level accessibility review: semantic heading, hidden animated suffix, reduced-motion alternative and high-contrast palette.
-- [x] Responsive source review: fluid type sizing, viewport-height fallback and page padding. Real-device checks remain based on the prior user-confirmed testing.
-- [ ] Complete a rendered browser accessibility audit.
+- [x] Dependency audit: zero known vulnerabilities on the latest verified build.
+- [x] Automated homepage regression checks for semantic markup, accessible naming, reduced motion, responsive CSS safeguards, favicon paths and WCAG AAA text contrast.
+- [x] Responsive source review: fluid type sizing, viewport-height fallback and page padding. Real-device checks remain based on prior user-confirmed testing.
+- [ ] Complete a rendered browser and assistive-technology accessibility audit.
 - [ ] Verify `axiom.rip` DNS, custom-domain binding and HTTPS independently.
 - [ ] If approved, connect Cloudflare Pages to GitHub and verify its production deployment.
 
