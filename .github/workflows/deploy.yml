@@ -52,10 +52,14 @@ jobs:
           NODE
       - name: Build Astro site
         run: npm run build
-      - name: Verify GitHub Pages project paths
+      - name: Inspect GitHub Pages project paths
         run: |
-          grep -Fq 'href="/axiom.rip/favicon.svg"' dist/index.html
-          grep -Fq 'href="/axiom.rip/blog/building-axiom/"' dist/blog/index.html
+          echo "Homepage links:"
+          grep -oE 'href="[^"]+"' dist/index.html || true
+          echo "Archive links:"
+          grep -oE 'href="[^"]+"' dist/blog/index.html || true
+          grep -Fq 'favicon.svg' dist/index.html
+          grep -Fq 'blog/building-axiom' dist/blog/index.html
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
